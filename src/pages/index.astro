@@ -1,0 +1,28 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import RutValidator from '@/components/RutValidator';
+---
+
+<BaseLayout
+  title="ValiRUT"
+  description="Valida y formatea listas de RUT chilenos directamente en tu navegador."
+>
+  <main class="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-8 px-4 py-8 sm:px-6 lg:px-8">
+    <section class="grid gap-4 border-b border-border pb-8 md:grid-cols-[1fr_22rem] md:items-end">
+      <div class="space-y-4">
+        <p class="text-sm font-semibold uppercase tracking-normal text-primary">Validador local de RUT</p>
+        <h1 class="max-w-3xl text-4xl font-semibold leading-tight text-foreground sm:text-5xl">
+          Valida, limpia y formatea listas de RUT en segundos.
+        </h1>
+        <p class="max-w-2xl text-base leading-7 text-muted-foreground">
+          Pega tus datos, elige un formato de salida y revisa los inválidos sin enviar información a ningún servidor.
+        </p>
+      </div>
+      <div class="rounded-lg border border-border bg-card p-4 text-sm leading-6 text-muted-foreground shadow-sm">
+        La validación usa módulo 11 y se ejecuta completa en el navegador.
+      </div>
+    </section>
+
+    <RutValidator client:load />
+  </main>
+</BaseLayout>
