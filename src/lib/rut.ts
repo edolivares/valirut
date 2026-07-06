@@ -9,15 +9,43 @@ export type RutValidation = {
   reason?: string;
 };
 
+export function isRutFragment(part: string) {
+  const clean = part.replace(/[\.\s]/g, '');
+  const onlyDigitsAndK = /^\d+K?$/i.test(clean);
+  const hasHyphen = part.includes('-');
+  return onlyDigitsAndK && clean.length < 7 && !hasHyphen;
+}
+
 export function parseRutList(value: string) {
-  return value
-    .split(/[\s,;]+/)
+  const lines = value
+    .split(/\r?\n/)
     .map((item) => item.trim())
     .filter(Boolean);
+  const result: string[] = [];
+
+  for (const line of lines) {
+    const parts = line
+      .split(/[,;]+/)
+      .map((p) => p.trim())
+      .filter(Boolean);
+
+    if (parts.length > 1) {
+      const hasFragment = parts.some(isRutFragment);
+      if (hasFragment) {
+        result.push(line);
+      } else {
+        result.push(...parts);
+      }
+    } else {
+      result.push(line);
+    }
+  }
+
+  return result;
 }
 
 export function normalizeRut(value: string) {
-  return value.replace(/\./g, '').replace(/\s/g, '').toUpperCase();
+  return value.replace(/[\.\s,]/g, '').toUpperCase();
 }
 
 export function calculateVerifier(body: string) {
